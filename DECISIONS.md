@@ -40,4 +40,9 @@
 
 ## Where I didn't trust the AI
 
-_To be filled in by the author._
+1. I decided that invalid records should be logged and excluded from persistence, although I was needed that 
+2. cache memory management -  i identified the risk of uncontrolled memory growth and introduced a configurable memory limit through an environment variable, combined with an LRU eviction strategy
+3. I introduced fuzzy matching with a confidence threshold above 90%, combined with an additional safeguard against ambiguous matches.
+4.  I identified the risk of uncontrolled memory growth and introduced a configurable memory limit through an environment variable, combined with an LRU eviction strategy.
+5. this projected structued by me, with my preprepared skill include and what library to use
+6. I defined the project structure using my own predefined AI skills, which specify the architecture, coding standards, design patterns (such as the Singleton pattern), technologies, and libraries to be used. The AI followed my development guidelines rather than making these decisions independently.
