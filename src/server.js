@@ -25,7 +25,11 @@ async function main() {
   const container = createContainer();
   await container.p2SeedService.load();
 
-  const server = createApp(container).listen(env.PORT, () => {
+  const server = createApp(container).listen(env.PORT, (error) => {
+    if (error) {
+      logger.error('Could not listen', { port: env.PORT, code: error.code });
+      process.exit(1);
+    }
     logger.info('Server listening', { port: env.PORT, appEnv: env.APP_ENV });
   });
   process.on('SIGTERM', () => shutdown(server, 'SIGTERM'));
